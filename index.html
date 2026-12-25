@@ -86,11 +86,11 @@ const quand=t=>new Date(t).toLocaleString('fr-FR',{weekday:'long',day:'numeric',
 const RANG=['Le premier trait, celui du bas.','Le deuxième trait.','Le troisième trait.','Le quatrième trait.','Le cinquième trait.','Le dernier trait, celui du haut.'];
 let v=[],mode,fige=null,anim,S=[];
 const ctx=$('toile').getContext('2d'),calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const seme=()=>S=Array.from({length:16},()=>({a:ent(628)/100,w:(.35+ent(100)/160)*(ent(2)?1:-1),b:ent(628)/100}));
+const seme=()=>S=Array.from({length:16},()=>({a:ent(628)/100,w:(.16+ent(100)/340)*(ent(2)?1:-1),b:ent(628)/100}));
 const px=(s,t,L)=>L*(.5+.44*Math.sin(s.a+s.w*t));
 function peint(ms){if($('tirage').hidden||mode!=='b')return;const c=$('toile'),r=c.getBoundingClientRect(),d=devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.height*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
 ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);const t=fige?fige.t:calme?0:ms/1000;ctx.lineCap='round';
-S.forEach((s,i)=>{const x=px(s,t,r.width),pris=fige&&fige.k===i,pente=Math.sin(s.b+t*.8)*22;ctx.globalAlpha=fige&&!pris?.22:1;ctx.strokeStyle=pris?'#a03020':'#2b2118';ctx.lineWidth=pris?9:6;ctx.beginPath();ctx.moveTo(x+pente,r.height*.08);ctx.lineTo(x-pente,r.height*.92);ctx.stroke()});ctx.globalAlpha=1;anim=requestAnimationFrame(peint)}
+S.forEach((s,i)=>{const x=px(s,t,r.width),pris=fige&&fige.k===i,pente=Math.sin(s.b+t*.4)*22;ctx.globalAlpha=fige&&!pris?.22:1;ctx.strokeStyle=pris?'#a03020':'#2b2118';ctx.lineWidth=pris?9:6;ctx.beginPath();ctx.moveTo(x+pente,r.height*.08);ctx.lineTo(x-pente,r.height*.92);ctx.stroke()});ctx.globalAlpha=1;anim=requestAnimationFrame(peint)}
 const partiel=()=>{$('cours').innerHTML='<svg width="150" height="138" viewBox="0 0 150 138" aria-hidden="true">'+v.map((x,i)=>{const y=(5-i)*23+5,r=(X,W)=>'<rect x="'+X+'" y="'+y+'" width="'+W+'" height="12" fill="'+(x===6||x===9?'#a03020':'#2b2118')+'"/>';return x%2?r(0,150):r(0,64)+r(86,64)}).join('')+'</svg>'};
 const invite=()=>$('dit').textContent=RANG[v.length]+' '+(mode==='b'?'Pose le doigt quand tu le sens.':'Lance tes trois pièces : combien de faces ?');
 function suite(x){v.push(x);partiel();if(v.length<6)return invite();const m={t:Date.now(),v,mot:''},l=lire();l.push(m);garder(l);$('dit').textContent='';setTimeout(()=>image(m),900)}
